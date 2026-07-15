@@ -1,0 +1,27 @@
+-- 1. Users Table (Handles logins for donors and staff)
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100_UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(20) DEFAULT 'donor' -- Can be 'donor', 'hospital_staff', or 'admin'
+);
+
+-- 2. Blood Inventory Table (Tracks physical units)
+CREATE TABLE blood_inventory (
+    id SERIAL PRIMARY KEY,
+    blood_type VARCHAR(5) NOT NULL, -- 'A+', 'O-', etc.
+    volume_ml INT NOT NULL,
+    expiry_date DATE NOT NULL,
+    status VARCHAR(20) DEFAULT 'available' -- 'available', 'reserved', 'used'
+);
+
+-- 3. Requests Table (Hospitals requesting blood)
+CREATE TABLE requests (
+    id SERIAL PRIMARY KEY,
+    hospital_name VARCHAR(150) NOT NULL,
+    blood_type VARCHAR(5) NOT NULL,
+    requested_units INT NOT NULL,
+    status VARCHAR(20) DEFAULT 'pending', -- 'pending', 'approved', 'rejected'
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
